@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rosedilima | Admin Dashboard</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body class="admin-page">
+    <header>
+        <div class="logo-container">
+            <div class="logo-mark">R</div>
+            <div class="logo-text">ROSEDILIMA | <span style="font-size: 1.2rem; filter: grayscale(1); opacity: 0.6;">Admin Control Panel</span></div>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <!-- Link removed to separate admin panel -->
+            </ul>
+        </nav>
+    </header>
+
+    <main style="padding: 4rem 10%; max-width: 1400px; margin: 0 auto;">
+        <h1 class="section-title">Store Management</h1>
+        
+        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 4rem;">
+            <div class="admin-form">
+                <h3 style="margin-bottom: 2rem;">Add New Product</h3>
+                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <label>Product Name</label>
+                    <input type="text" placeholder="e.g. Organic Cotton Dress">
+                    
+                    <label>Price (KSh)</label>
+                    <input type="number" step="1" placeholder="3200">
+                    
+                    <label>Category</label>
+                    <select>
+                        <option>Newborn</option>
+                        <option>Pajamas</option>
+                        <option>Outerwear</option>
+                        <option>Accessories</option>
+                    </select>
+
+                    <label>Description</label>
+                    <textarea placeholder="Tell us more about this product..." rows="4"></textarea>
+                    
+                    <label>Upload Image</label>
+                    <input type="file" accept="image/*">
+                    
+                    <button class="btn" style="margin-top: 1rem;" onclick="alert('Product Added Successfully!')">Upload Product</button>
+                </div>
+            </div>
+
+            <div>
+                <h3 style="margin-bottom: 2rem;">Current Inventory</h3>
+                <div style="background: white; padding: 2.5rem; border-radius: 30px; box-shadow: var(--shadow);">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid var(--primary); font-size: 0.9rem; text-transform: uppercase; opacity: 0.7;">
+                                <th style="padding: 1.5rem;">Product</th>
+                                <th style="padding: 1.5rem;">Price</th>
+                                <th style="padding: 1.5rem;">Category</th>
+                                <th style="padding: 1.5rem;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-list">
+                            <!-- Products loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        async function loadInventory() {
+            try {
+                const res = await fetch('/api/products');
+                const products = await res.json();
+                const tbody = document.getElementById('inventory-list');
+                tbody.innerHTML = '';
+                
+                products.forEach(product => {
+                    const tr = document.createElement('tr');
+                    tr.style.borderBottom = '1px solid var(--soft-blue)';
+                    tr.innerHTML = `
+                        <td style="padding: 1.5rem; font-weight: 700;">${product.name}</td>
+                        <td style="padding: 1.5rem; color: var(--secondary); font-weight: 800;">KSh ${product.price.toLocaleString()}</td>
+                        <td style="padding: 1.5rem;"><span style="background: var(--primary); padding: 0.4rem 0.8rem; border-radius: 5px; font-size: 0.8rem;">${product.category}</span></td>
+                        <td style="padding: 1.5rem;"><button onclick="removeProduct(${product.id})" style="background:none; border:none; cursor:pointer; color:red; font-size: 0.85rem; font-weight: bold;">Remove</button></td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch (err) {
+                console.error("Failed to load inventory:", err);
+            }
+        }
+
+        async function removeProduct(id) {
+            if (!confirm('Are you sure you want to permanently delete this product?')) return;
+            
+            try {
+                const res = await fetch('/api/products/' + id, { method: 'DELETE' });
+                if(res.ok) {
+                    loadInventory(); // Reload table
+                } else {
+                    alert('Error removing product.');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Error connecting to backend.');
+            }
+        }
+
+        // Initialize table
+        loadInventory();
+    </script>
+</body>
+</html>

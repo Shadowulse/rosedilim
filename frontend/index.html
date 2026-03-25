@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rosedilima | Premium Kids Clothing</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <a href="#home" class="logo-container">
+            <div class="logo-mark">R</div>
+            <div class="logo-text">ROSEDILIMA</div>
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#new-arrivals">New Arrivals</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#quality">Our Quality</a></li>
+                <li><a href="#location">Find Us</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon" id="cart-btn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span class="cart-badge" id="cart-count">0</span>
+        </div>
+    </header>
+
+    <section class="hero" id="home" style="background-image: url('https://images.unsplash.com/photo-1522771930-78848d52695b?auto=format&fit=crop&w=1920&q=80');">
+        <div class="hero-content">
+            <h1>Delivering the best quality</h1>
+            <p>Premium clothing for moments that matter. From newborns to age 6.</p>
+            <a href="#categories" class="btn">Shop Collection</a>
+        </div>
+    </section>
+
+    <section id="categories">
+        <h2 class="section-title">Shop by Category</h2>
+        <div class="category-grid">
+            <div class="category-card" onclick="alert('Viewing Pajamas')">
+                <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1515488403636-ee99cf99bd4a?auto=format&fit=crop&w=800&q=60');"></div>
+                <div class="category-info">
+                    <h3>Pajamas</h3>
+                    <p>Soft & Breathable</p>
+                </div>
+            </div>
+            <div class="category-card" onclick="alert('Viewing Outerwear')">
+                <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1519234221713-30119624c885?auto=format&fit=crop&w=800&q=60');"></div>
+                <div class="category-info">
+                    <h3>Outerwear</h3>
+                    <p>Warm & Stylish</p>
+                </div>
+            </div>
+            <div class="category-card" onclick="alert('Viewing Essentials')">
+                <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=60');"></div>
+                <div class="category-info">
+                    <h3>Essentials</h3>
+                    <p>Durable & Comfortable</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="new-arrivals">
+        <h2 class="section-title">New Arrivals</h2>
+        <div class="product-grid" id="product-container">
+            <!-- Dynamic products will load here -->
+        </div>
+    </section>
+
+    <footer id="location">
+        <div style="text-align: center; padding: 4rem; background: var(--glass); margin-top: 4rem;">
+            <h2 class="section-title" style="margin-top:0; font-size: 2rem;">Visit Our Store</h2>
+            <p style="font-size: 1.2rem; font-weight: bold; color: var(--text);">Toi Adams Arcade</p>
+            <p style="opacity: 0.9; margin-bottom: 0.5rem;">Opposite CITAM Woodley, along Joseph Kangethe Road</p>
+            <p>Nairobi, Kenya</p>
+            
+            <h3 style="margin-top: 2rem; font-size: 1.5rem; color: var(--text);">Contact Us</h3>
+            <p style="font-size: 1.2rem; font-weight: bold; color: var(--secondary);">0721 790 479</p>
+            <p style="opacity: 0.8; margin-bottom: 1rem;">Click the WhatsApp icon below to chat directly with us!</p>
+
+            <div style="margin: 2rem auto; max-width: 600px; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow);">
+                <iframe title="Shop Location" aria-label="Google Maps Location of Adams Arcade, Toi Market" width="100%" height="300" src="https://maps.google.com/maps?q=Adams%20Arcade,%20Toi%20Market,%20Nairobi&t=&z=15&ie=UTF8&iwloc=&output=embed" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" style="border:0; outline:none;" allowfullscreen></iframe>
+            </div>
+
+            <div style="margin: 2rem 0; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;">
+                <a href="#" title="Instagram" aria-label="Visit our Instagram" class="social-link" style="color: var(--text); display: flex; align-items: center; justify-content: center; text-decoration: none; width: 50px; height: 50px; border-radius: 50%; background: var(--primary);">
+                    <i class="fa-brands fa-instagram" style="font-size: 2rem;"></i>
+                </a>
+                <a href="#" title="TikTok" aria-label="Visit our TikTok" class="social-link" style="color: var(--text); display: flex; align-items: center; justify-content: center; text-decoration: none; width: 50px; height: 50px; border-radius: 50%; background: var(--primary);">
+                    <i class="fa-brands fa-tiktok" style="font-size: 2rem;"></i>
+                </a>
+                <a href="#" title="Facebook" aria-label="Visit our Facebook" class="social-link" style="color: var(--text); display: flex; align-items: center; justify-content: center; text-decoration: none; width: 50px; height: 50px; border-radius: 50%; background: var(--primary);">
+                    <i class="fa-brands fa-facebook" style="font-size: 2rem;"></i>
+                </a>
+                <a href="https://wa.me/254721790479" title="WhatsApp" aria-label="Message us on WhatsApp" class="social-link whatsapp-link" style="color: #25D366; display: flex; align-items: center; justify-content: center; text-decoration: none; width: 50px; height: 50px; border-radius: 50%; background: var(--primary);">
+                    <i class="fa-brands fa-whatsapp" style="font-size: 2.2rem;"></i>
+                </a>
+            </div>
+
+            <div class="logo-container" style="justify-content: center; margin-top: 3rem;">
+                <div class="logo-mark">R</div>
+                <div class="logo-text">ROSEDILIMA</div>
+            </div>
+            <p style="margin: 1rem 0; opacity: 0.8;">Premium quality for your little ones.</p>
+            <p>&copy; 2026 Rosedilima. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer" id="cart-drawer">
+        <div style="padding: 2rem; border-bottom: 2px solid var(--primary); display: flex; justify-content: space-between; align-items: center;">
+            <h3 style="margin: 0;">Your Bag</h3>
+            <button id="close-cart" style="background: none; border: none; font-size: 2rem; cursor: pointer; color: var(--text);">&times;</button>
+        </div>
+        <div id="cart-items" style="flex: 1; overflow-y: auto; padding: 2rem;">
+            <!-- Cart items loaded via JS -->
+        </div>
+        <div style="padding: 2rem; background: var(--primary); border-top: 2px solid var(--soft-blue);">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 2rem; font-weight: 700; font-size: 1.2rem;">
+                <span>Total:</span>
+                <span id="cart-total">KSh 0</span>
+            </div>
+            <button class="btn" style="width: 100%;" onclick="alert('Proceeding to Checkout...')">Checkout Now</button>
+        </div>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="product-modal">
+        <div class="modal-content">
+            <button id="close-modal" class="close-modal">&times;</button>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modal-img" src="" alt="">
+                </div>
+                <div class="modal-info">
+                    <span id="modal-cat" class="modal-category">Organic Quality</span>
+                    <h2 id="modal-name">Select Product</h2>
+                    <p id="modal-price" class="modal-price">KSh 0</p>
+                    <div class="modal-description">
+                        <h3>Product Details</h3>
+                        <p id="modal-desc">Detailed info about this high-end piece of clothing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
